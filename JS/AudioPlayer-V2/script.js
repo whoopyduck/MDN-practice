@@ -191,9 +191,10 @@ function renderMediaItem(fileData, fileName, uniqueKey) {
     let savedmedia = await fetchmediastack();
     let index =  indexfinder(savedmedia , mediakey)
     if(index !== -1){
-      if(currentIndex !== null && index < currentIndex){
-       currentIndex -= 1; 
-      }
+      if (currentIndex !== null) {
+  if (index < currentIndex) currentIndex -= 1;
+  else if (index === currentIndex) currentIndex = null;
+}
       savedmedia.splice(index , 1);
       mediastack = savedmedia || [] ;
       console.log(mediastack)
